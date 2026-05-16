@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Finance Briefing</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; color: #17212b; }
+      h1, h2 { margin: 0 0 12px; }
+      .meta { margin-bottom: 20px; color: #475467; }
+      table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+      th, td { border: 1px solid #d0d5dd; padding: 8px; text-align: left; }
+      th { background: #f2f4f7; }
+      .up { color: #087443; font-weight: 700; }
+      .down { color: #b42318; font-weight: 700; }
+      .na { color: #667085; }
+    </style>
+  </head>
+  <body>
+    <h1>Daily Finance Briefing</h1>
+    <p class="meta">Generated at: {{ generated_at }}</p>
+
+    {% for group_name, items in groups.items() %}
+    <h2>{{ group_name }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Label</th>
+          <th>Symbol</th>
+          <th>Latest Close</th>
+          <th>Previous Close</th>
+          <th>Change %</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.label }}</td>
+          <td>{{ item.symbol }}</td>
+          <td>{% if item.latest_close is not none %}{{ "%.4f"|format(item.latest_close) }}{% else %}<span class="na">N/A</span>{% endif %}</td>
+          <td>{% if item.previous_close is not none %}{{ "%.4f"|format(item.previous_close) }}{% else %}<span class="na">N/A</span>{% endif %}</td>
+          <td>
+            {% if item.change_pct is none %}
+              <span class="na">N/A</span>
+            {% elif item.change_pct >= 0 %}
+              <span class="up">{{ "%.2f"|format(item.change_pct) }}%</span>
+            {% else %}
+              <span class="down">{{ "%.2f"|format(item.change_pct) }}%</span>
+            {% endif %}
+          </td>
+          <td>{{ item.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
+  </body>
+</html>
+

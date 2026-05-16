@@ -1,0 +1,31 @@
+groups:
+  - name: Domestic
+    items:
+      - label: KOSPI
+        symbol: KS11
+      - label: KOSDAQ
+        symbol: KQ11
+  - name: Global
+    items:
+      - label: Dow Jones
+        symbol: DJI
+      - label: NASDAQ Composite
+        symbol: IXIC
+      - label: Shanghai Composite
+        symbol: SSEC
+      - label: Nikkei 225
+        symbol: N225
+  - name: FX
+    items:
+      - label: USD/KRW
+        symbol: USD/KRW
+      - label: USD/CNY
+        symbol: USD/CNY
+  - name: Commodities
+    items:
+      - label: Gold Futures
+        symbol: GC=F
+      - label: Silver Futures
+        symbol: SI=F
+      - label: WTI Crude Oil
+        symbol: CL=F
